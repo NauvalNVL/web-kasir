@@ -1,136 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - NV Coffee POS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="{{ route('admin.dashboard') }}">NV Coffee POS - Admin</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.menu.index') }}">
-                            <i class="bi bi-cup-hot me-1"></i> Menu
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.users.index') }}">
-                            <i class="bi bi-people me-1"></i> Users
-                        </a>
-                    </li>
-                </ul>
-                <div class="navbar-nav">
-                    <span class="navbar-text me-3">Welcome, {{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}" class="d-flex">
-                        @csrf
-                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </nav>
+@extends('layouts.admin')
 
-    <div class="container mt-4">
-        <h2 class="mb-4">Dashboard</h2>
+@section('title', 'Admin Dashboard - NV Coffee POS')
 
-        <div class="row g-4 mb-4">
-            <div class="col-md-4 col-lg-2">
+@section('page-title', 'Dashboard')
+
+@section('content')
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-lg-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3">
-                            <i class="bi bi-cup-hot text-primary fs-3"></i>
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-2 p-md-3 me-2 me-md-3 flex-shrink-0">
+                            <i class="bi bi-cup-hot text-primary fs-4"></i>
                         </div>
-                        <div>
+                        <div class="text-truncate">
                             <p class="text-muted mb-1 small">Jumlah Menu</p>
                             <h5 class="mb-0 fw-bold">{{ $totalMenus }}</h5>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3">
-                            <i class="bi bi-receipt text-success fs-3"></i>
+                        <div class="rounded-circle bg-success bg-opacity-10 p-2 p-md-3 me-2 me-md-3 flex-shrink-0">
+                            <i class="bi bi-receipt text-success fs-4"></i>
                         </div>
-                        <div>
+                        <div class="text-truncate">
                             <p class="text-muted mb-1 small">Transaksi Hari Ini</p>
                             <h5 class="mb-0 fw-bold">{{ $todayTransactions }}</h5>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="rounded-circle bg-warning bg-opacity-10 p-3 me-3">
-                            <i class="bi bi-currency-dollar text-warning fs-3"></i>
+                        <div class="rounded-circle bg-warning bg-opacity-10 p-2 p-md-3 me-2 me-md-3 flex-shrink-0">
+                            <i class="bi bi-currency-dollar text-warning fs-4"></i>
                         </div>
-                        <div>
+                        <div class="text-truncate">
                             <p class="text-muted mb-1 small">Pendapatan Hari Ini</p>
                             <h5 class="mb-0 fw-bold">Rp {{ number_format($todayRevenue, 0, ',', '.') }}</h5>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="rounded-circle bg-info bg-opacity-10 p-3 me-3">
-                            <i class="bi bi-calendar-check text-info fs-3"></i>
+                        <div class="rounded-circle bg-info bg-opacity-10 p-2 p-md-3 me-2 me-md-3 flex-shrink-0">
+                            <i class="bi bi-calendar-check text-info fs-4"></i>
                         </div>
-                        <div>
+                        <div class="text-truncate">
                             <p class="text-muted mb-1 small">Pendapatan Bulan Ini</p>
                             <h5 class="mb-0 fw-bold">Rp {{ number_format($monthRevenue, 0, ',', '.') }}</h5>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="rounded-circle bg-danger bg-opacity-10 p-3 me-3">
-                            <i class="bi bi-trophy text-danger fs-3"></i>
+                        <div class="rounded-circle bg-danger bg-opacity-10 p-2 p-md-3 me-2 me-md-3 flex-shrink-0">
+                            <i class="bi bi-trophy text-danger fs-4"></i>
                         </div>
-                        <div>
+                        <div class="text-truncate">
                             <p class="text-muted mb-1 small">Menu Terlaris</p>
                             <h5 class="mb-0 fw-bold text-truncate">{{ $topMenu?->menu_name ?? '-' }}</h5>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-lg-2">
+            <div class="col-6 col-md-4 col-lg-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="rounded-circle bg-secondary bg-opacity-10 p-3 me-3">
-                            <i class="bi bi-wallet2 text-secondary fs-3"></i>
+                        <div class="rounded-circle bg-secondary bg-opacity-10 p-2 p-md-3 me-2 me-md-3 flex-shrink-0">
+                            <i class="bi bi-wallet2 text-secondary fs-4"></i>
                         </div>
-                        <div>
+                        <div class="text-truncate">
                             <p class="text-muted mb-1 small">Metode Pembayaran Terbanyak</p>
-                            <h5 class="mb-0 fw-bold text-uppercase">{{ $topPaymentMethod?->payment_method ?? '-' }}</h5>
+                            <h5 class="mb-0 fw-bold text-truncate text-uppercase">{{ $topPaymentMethod?->payment_method ?? '-' }}</h5>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4 mb-4">
+        <div class="row g-3 mb-4">
             <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white border-0 pt-3">
                         <h5 class="mb-0">Quick Actions</h5>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex gap-3 flex-wrap">
+                        <div class="d-flex flex-column flex-sm-row gap-2">
                             <a href="{{ route('admin.menu.create') }}" class="btn btn-primary">
                                 <i class="bi bi-plus-circle me-1"></i> Add New Menu
                             </a>
@@ -146,45 +109,51 @@
             </div>
         </div>
 
-        <div class="row g-4 mb-4">
-            <div class="col-lg-6">
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-6">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white border-0 pt-3">
                         <h5 class="mb-0">Metode Pembayaran</h5>
                     </div>
                     <div class="card-body">
-                        <canvas id="paymentMethodChart" height="250"></canvas>
+                        <div class="position-relative w-100" style="height: 250px;">
+                            <canvas id="paymentMethodChart" class="w-100"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6">
+            <div class="col-12 col-lg-6">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white border-0 pt-3">
                         <h5 class="mb-0">5 Menu Terlaris</h5>
                     </div>
                     <div class="card-body">
-                        <canvas id="bestSellingMenuChart" height="250"></canvas>
+                        <div class="position-relative w-100" style="height: 250px;">
+                            <canvas id="bestSellingMenuChart" class="w-100"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-3">
             <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white border-0 pt-3">
                         <h5 class="mb-0">Pendapatan Bulan Ini</h5>
                     </div>
                     <div class="card-body">
-                        <canvas id="revenueChart" height="100"></canvas>
+                        <div class="position-relative w-100" style="height: 200px;">
+                            <canvas id="revenueChart" class="w-100"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+@endsection
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
+@section('scripts')
+<script>
         const paymentMethodLabels = @json($paymentMethodStats->pluck('payment_method'));
         const paymentMethodData = @json($paymentMethodStats->pluck('total'));
 
@@ -278,5 +247,4 @@
             }
         });
     </script>
-</body>
-</html>
+@endsection
